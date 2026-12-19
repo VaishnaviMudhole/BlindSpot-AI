@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+.ipynb_checkpoints/
+*.safetensors
+*.bin
+*.tgz
+*.zip
+*.pem
+*.key
+rerun*.json
+*.audit.csv
+Connect_Colab.txt
+BlindSpot_Connect.py
+.DS_Store
+Thumbs.db

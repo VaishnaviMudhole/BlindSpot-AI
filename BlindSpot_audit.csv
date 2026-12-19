@@ -1,0 +1,13 @@
+Model,Measure,TP,FP,FN,Precision %,Recall %,F1 %
+baseline,Overall,8,7,5,53.3,61.5,57.1
+baseline,missing_information,4,1,1,80.0,80.0,80.0
+baseline,contradiction,2,0,0,100.0,100.0,100.0
+baseline,unsupported_claim,2,6,1,25.0,66.7,36.4
+baseline,hidden_assumption,0,0,3,,0.0,0.0
+baseline,Missing criterion ID,10,4,5,71.4,66.7,69.0
+blindspot,Overall,10,9,3,52.6,76.9,62.5
+blindspot,missing_information,5,4,0,55.6,100.0,71.4
+blindspot,contradiction,2,0,0,100.0,100.0,100.0
+blindspot,unsupported_claim,3,5,0,37.5,100.0,54.5
+blindspot,hidden_assumption,0,0,3,,0.0,0.0
+blindspot,Missing criterion ID,12,5,3,70.6,80.0,75.0

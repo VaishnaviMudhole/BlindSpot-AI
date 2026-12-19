@@ -1,0 +1,21 @@
+name: Offline checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -m pip install pypdf
+      - run: python -m unittest -v
+      - run: python score.py
+      - run: git diff --exit-code -- BlindSpot_audit.csv
+      - run: python bundle.py
+      - run: node test.cjs

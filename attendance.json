@@ -1,0 +1,35 @@
+{
+  "title": "Smart Campus Attendance System",
+  "text": "Our attendance system works completely offline. Every attendance record requires continuous internet access for cloud verification. The system guarantees 99.9% accuracy. Student facial images are stored in a centralized database.",
+  "check": "R1: Offline functionality must be consistent.\nR2: Data privacy and retention policies must be specified.\nR3: Accuracy claims must have supporting evidence.",
+  "seconds": 157.73,
+  "tokens": 314,
+  "findings": [
+    {
+      "category": "contradiction",
+      "evidence": [
+        "Our attendance system works completely offline.",
+        "Every attendance record requires continuous internet access for cloud verification."
+      ],
+      "criterion_id": null,
+      "explanation": "The proposal contains a direct contradiction between the claim of complete offline functionality and the requirement for continuous internet access for cloud verification.",
+      "question": "How can the system function completely offline if every record requires continuous internet access for cloud verification?"
+    },
+    {
+      "category": "unsupported_claim",
+      "evidence": [
+        "The system guarantees 99.9% accuracy."
+      ],
+      "criterion_id": null,
+      "explanation": "The proposal asserts a specific accuracy guarantee without providing any supporting evidence, testing methodology, or baseline data.",
+      "question": "What evidence or methodology supports the claim of 99.9% accuracy?"
+    },
+    {
+      "category": "missing_information",
+      "evidence": [],
+      "criterion_id": "R2",
+      "explanation": "The proposal mentions that student facial images are stored in a centralized database but does not specify data privacy and retention policies as required by the checklist.",
+      "question": "What are the data privacy and retention policies for the centralized database?"
+    }
+  ]
+}

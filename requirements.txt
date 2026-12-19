@@ -1,0 +1,6 @@
+transformers==5.27.1
+peft
+accelerate
+torch
+safetensors
+pypdf
