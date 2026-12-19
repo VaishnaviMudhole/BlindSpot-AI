@@ -2,13 +2,21 @@
 
 **Review a software proposal against its requirements.** BlindSpot pairs each concern with a question the author can answer. Select a finding to inspect the source text or jump to the requirement that needs clarification.
 
-[Hugging Face weights](https://huggingface.co/Vaishnavidm/BlindSpot-AI-4B) · [Kaggle model](https://www.kaggle.com/models/vaishnavimudhole/blindspot-ai-4b) · [Colab notebook](BlindSpot_Live.ipynb) · [Evaluation](docs/EVALUATION.md)
+**[Open in Google Colab](https://colab.research.google.com/github/VaishnaviMudhole/BlindSpot-AI/blob/main/BlindSpot_Live.ipynb)** · [Hugging Face weights](https://huggingface.co/Vaishnavidm/BlindSpot-AI-4B) · [Kaggle model](https://www.kaggle.com/models/vaishnavimudhole/blindspot-ai-4b) · [Evaluation](docs/EVALUATION.md)
+
+![BlindSpot highlights two conflicting sentences in the saved attendance proposal and asks how verification works offline.](docs/screenshots/workspace.png)
 
 ## Try the attendance proposal
 
 Download the repository with **Code → Download ZIP**, extract it and open **[BlindSpot.html](BlindSpot.html)** in a browser. No installation or GPU is needed for saved reviews.
 
-The opening example promises offline attendance, then requires a continuous cloud connection for every record. Select **Contradiction** to compare both sentences. Next, open **Missing information** and check **R2**. The proposal says where facial images are stored but gives no retention policy. The checklist tells you what to ask even when there is nothing to quote.
+The opening example promises offline attendance, then requires a continuous cloud connection for every record. Select **Contradiction** to compare both sentences.
+
+### What if the requirement is missing?
+
+Open **Missing information** and check **R2**. The proposal says where facial images are stored but gives no retention policy. BlindSpot highlights the related sentence in amber and shows the unmet requirement above it. The amber passage provides context only.
+
+![The R2 privacy and retention requirement appears above the related storage sentence, alongside the model’s follow-up question.](docs/screenshots/missing-information.png)
 
 | In the [saved review](attendance.json) | What the reviewer can ask |
 | --- | --- |
@@ -20,7 +28,7 @@ Open **Benchmarks** to explore ten more examples. Export a review as JSON or tex
 
 ## Review a new proposal
 
-1. Open [Google Colab](https://colab.research.google.com/) and upload `BlindSpot_Live.ipynb`.
+1. [Launch the notebook in Colab](https://colab.research.google.com/github/VaishnaviMudhole/BlindSpot-AI/blob/main/BlindSpot_Live.ipynb) or [view its source on GitHub](BlindSpot_Live.ipynb).
 2. Choose **Runtime → Change runtime type → T4 GPU**. Start a fresh session and run the three code cells in order.
 3. In the final cell, look for **Model connected**. Choose **New review**, paste a proposal, enter one numbered requirement per line and choose **Analyze proposal**.
 
@@ -41,6 +49,8 @@ We compared the base model and the adapter on the same ten English proposals. Th
 | Clean proposals correctly cleared | 0/4 | 0/4 |
 
 **Keep a human reviewer in the loop.** Both models flagged every clean proposal and missed all three hidden-assumption cases. These pilot scores measure category presence per proposal. They cannot tell you whether every explanation is correct.
+
+![Benchmark dashboard comparing Qwen and BlindSpot across five measures, with ten saved cases available for inspection.](docs/screenshots/benchmarks.png)
 
 Run `python score.py` to reproduce the table from [saved predictions](benchmark.json) without a GPU. See [how scoring works](docs/EVALUATION.md) and the [per-category CSV](BlindSpot_audit.csv).
 
