@@ -4,7 +4,7 @@ def read(f):return Path(f).read_text(encoding='utf-8-sig')
 html=read('index.html').replace('<link rel="stylesheet" href="style.css">','<style>'+read('style.css')+'</style>')
 html=html.split('<script src=')[0]+'<script>window.SAVED='+read('benchmark.json').replace('</','<\\/')+';\n'+'\n'.join(read(f) for f in ('icons.js','app.js','editor.js'))+'</script></body></html>'
 html=html.replace('const titles=', 'window.ATTENDANCE='+read('attendance.json')+';const titles=')
-Path('BlindSpot.html').write_text(html,encoding='utf8')
+Path('BlindSpot.html').write_bytes(html.encode('utf8'))
 cell="""%pip install -q pypdf
 from google.colab import output
 from IPython.display import HTML, JSON, display
